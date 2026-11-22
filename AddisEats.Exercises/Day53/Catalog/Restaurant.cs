@@ -1,3 +1,5 @@
+namespace AddisEats.Catalog;
+
 public class Restaurant
 {
     public int Id { get; init; }

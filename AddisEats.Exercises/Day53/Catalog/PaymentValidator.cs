@@ -1,3 +1,5 @@
+namespace AddisEats.Catalog;
+
 public static void ValidateAmount(decimal amount)
 {
     if (amount <= 0)
