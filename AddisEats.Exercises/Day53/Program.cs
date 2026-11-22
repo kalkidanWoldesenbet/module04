@@ -22,7 +22,25 @@ Console.WriteLine(DeliveryFee("Kazanchis"));
 
 
 
+public static void Describe(int value)
+{
+    Console.WriteLine("Integer overload");
+}
 
+public static void Describe(string value)
+{
+    Console.WriteLine("String overload");
+}
+
+public static void Describe(decimal value)
+{
+    Console.WriteLine("Decimal overload");
+}
+
+// Calls
+Describe(10);
+Describe("Addis Eats");
+Describe(10.5m);
 
 
 
