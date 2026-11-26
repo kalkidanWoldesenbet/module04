@@ -1,5 +1,6 @@
 using AddisEats.Api.DTOs;
 using AddisEats.Api.Services.RestaurantServices;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AddisEats.Api.Controllers;
@@ -14,7 +15,7 @@ public class RestaurantController : ControllerBase
     {
         _restaurantService = restaurantService;
     }
-
+    [Authorize]
     [HttpGet("{id:int:min(1)}")]
     public IActionResult GetRestaurantsById(int id)
     {
@@ -34,7 +35,9 @@ public class RestaurantController : ControllerBase
         var restaurants = _restaurantService.GetAll(query);
         return Ok(restaurants);
     }
-
+    [Authorize(Policy = "IsVerified")]
+    [Authorize(Policy = "Customer")]
+    [Authorize(Roles = "Admin, Customer")]
     [HttpGet("active")]
     public IActionResult GetAllActiveRestaurants([FromQuery] RestaurantQuery query)
     {

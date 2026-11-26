@@ -7,14 +7,47 @@ namespace AddisEats.Api.Services.OrderServices;
 
 public class OrderService : IOrderService
 {
-    private static readonly List<Order> _orders = new List<Order>();
-    private static int _nextId = 1;
+    //private static readonly List<Order> _orders = new List<Order>();
+    private static readonly List<Order> _orders = new List<Order>(){
+       new Order
+        {
+            Id = 1,
+            RestaurantId = 1,
+            MenuItemId = 1,
+            CustomerName = "Almaz Tesfaye",
+            DeliveryAddress = "Addis Ababa, Bole",
+            CustomerPhone = "0912345678",
+            Quantity = 2,
+            TotalAmount = 100.00m
+        },
+        new Order
+        {
+            Id = 2,
+            RestaurantId = 2,
+            MenuItemId = 3,
+            CustomerName = "Kebede Tesfaye",
+            DeliveryAddress = "Addis Ababa, Saris",
+            CustomerPhone = "0912345688",
+            Quantity = 1,
+            TotalAmount = 50.00m
+        }
+
+    };
+    private static int _nextId = 3;
 
     private readonly IRestaurantService _restaurantService;
-    public OrderService(IRestaurantService restaurantService)
+    private readonly ILogger<OrderService> _logger;
+
+    public OrderService(IRestaurantService restaurantService, ILogger<OrderService> logger)
     {
         _restaurantService = restaurantService;
+        _logger = logger;
     }
+
+    //public OrderService(IRestaurantService restaurantService)
+    //{
+    //    _restaurantService = restaurantService;
+    //}
 
     public List<Order> GetAllOrders()
     {
@@ -29,6 +62,12 @@ public class OrderService : IOrderService
 
     public Result<Order> CreateOrder(CreateOrderDTO createDTO)
     {
+        _logger.LogInformation(
+            "Placing order for restaurant {RestaurantId} in {DeliveryAddress}", 
+            createDTO.RestaurantId, 
+            createDTO.DeliveryAddress
+        );
+
         var restaurant = _restaurantService.GetById(createDTO.RestaurantId);
         if (restaurant is null)
         {
@@ -50,7 +89,14 @@ public class OrderService : IOrderService
             TotalAmount = createDTO.TotalAmount
         };
 
+        _logger.LogInformation(
+            "The order has been placed for restaurant {RestaurantId} in {DeliveryAddress}",
+            createDTO.RestaurantId,
+            createDTO.DeliveryAddress
+        );
         _orders.Add(o);
         return Result<Order>.OK(o);
+
+        
     }
 }
